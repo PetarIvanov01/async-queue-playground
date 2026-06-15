@@ -1,0 +1,18 @@
+{
+  "name": "p-limit-home",
+  "version": "1.0.0",
+  "description": "A small learning implementation of the main p-limit npm package behavior.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/basic.js"
+  },
+  "keywords": [
+    "promise",
+    "concurrency",
+    "queue",
+    "p-limit"
+  ],
+  "license": "MIT"
+}
