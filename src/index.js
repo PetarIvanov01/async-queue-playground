@@ -1,15 +1,18 @@
 export default function pLimit(concurrency = 1) {
-  if (typeof concurrency !== "number")
-    throw new Error("Concurrency should be a number!");
-
-  concurrency = Math.max(1, concurrency);
-
+  // Playground shell:
+  // Implement the p-limit behavior here.
+  //
   // Suggested internal pieces:
   // - validate `concurrency`
-  // - keep a queue of pending task runners
-  // - track active tasks
-  // - start queued work while activeCount < concurrency
-  // - return a promise for each queued function's result
-  // - continue the queue after both fulfilled and rejected tasks
+  // - keep a queue of pending jobs
+  // - track active jobs
+  // - return a `limit(fn, ...args)` function
+  // - make each `limit()` call return a promise for that job result
+  // - start queued work only while activeCount < concurrency
+  // - continue draining after fulfilled, rejected, and synchronously thrown jobs
+  // - add `activeCount`, `pendingCount`, `clearQueue`, `concurrency`, and `map`
+  //
+  // A completed version is saved in:
+  // implementations/my-implementation/index.js
   throw new Error("TODO: implement pLimit");
 }
