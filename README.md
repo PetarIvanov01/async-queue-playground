@@ -1,6 +1,6 @@
-# p-limit-home
+# p-limit playground
 
-A small implementation of the main ideas from the [`p-limit`](https://www.npmjs.com/package/p-limit) package.
+This is a small playground for implementing the main ideas from the [`p-limit`](https://www.npmjs.com/package/p-limit) package yourself.
 
 The goal is to learn how to:
 
@@ -13,6 +13,18 @@ The goal is to learn how to:
 - Batch over an iterable with `limit.map()`.
 
 ## Usage
+
+The implementation intentionally starts unfinished in `src/index.js`.
+
+Run one test at a time while you build it:
+
+```sh
+node --test --test-name-pattern "validates concurrency"
+node --test --test-name-pattern "runs no more"
+node --test
+```
+
+After you implement `pLimit`, this kind of usage should work:
 
 ```js
 import pLimit from './src/index.js';
@@ -33,7 +45,7 @@ Only two task functions run at a time, even though all four promises are created
 
 ### `pLimit(concurrency)`
 
-Creates a `limit` function. `concurrency` must be an integer greater than `0`, or `Infinity`.
+Creates a `limit` function. `concurrency` should be an integer greater than `0`, or `Infinity`.
 
 ### `limit(fn, ...args)`
 
@@ -79,3 +91,5 @@ const result = await limit.map([1, 2, 3], async value => value * 2);
 node --test
 node examples/basic.js
 ```
+
+On this machine, PowerShell may block `npm.ps1`. If that happens, use `node --test` directly or run scripts through `npm.cmd`.
